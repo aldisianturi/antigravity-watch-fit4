@@ -1,0 +1,9 @@
+{
+  "name": "antigravity-watch-fit4-bridge",
+  "version": "1.0.0",
+  "description": "Local HTTP/JSON bridge relaying Huawei Wear Engine companion messages to Antigravity",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,42 @@
+<div class="container">
+  <!-- Top Status Bar -->
+  <div class="header">
+    <div class="brand-row">
+      <div class="status-dot {{ connected ? 'dot-online' : 'dot-offline' }}"></div>
+      <text class="brand-title">Antigravity</text>
+    </div>
+    <text class="time-text">{{ clock }}</text>
+  </div>
+
+  <!-- Active Agent Session Card -->
+  <div class="session-card" onclick="openTasks">
+    <div class="session-top">
+      <text class="model-chip">{{ session.model }}</text>
+      <text class="state-badge">{{ statusLabel }}</text>
+    </div>
+    <text class="session-summary">{{ session.summary }}</text>
+  </div>
+
+  <!-- Primary 2x2 Action Grid -->
+  <div class="grid-row">
+    <div class="tile tile-alert" onclick="openApprovals">
+      <text class="tile-count">{{ approvalCount }}</text>
+      <text class="tile-label">Approvals</text>
+    </div>
+    <div class="tile tile-blue" onclick="openTasks">
+      <text class="tile-count">{{ activeTaskCount }}</text>
+      <text class="tile-label">Tasks</text>
+    </div>
+  </div>
+
+  <div class="grid-row">
+    <div class="tile tile-purple" onclick="openPrompts">
+      <text class="tile-icon">⚡</text>
+      <text class="tile-label">Prompts</text>
+    </div>
+    <div class="tile tile-dark" onclick="openSettings">
+      <text class="tile-icon">⚙</text>
+      <text class="tile-label">Bridge</text>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="container" onswipe="handleSwipe">
+  <div class="top-bar">
+    <text class="back-btn" onclick="goBack">‹</text>
+    <text class="page-title">Active Tasks</text>
+  </div>
+
+  <list class="task-list">
+    <list-item class="task-item" for="{{ tasks }}">
+      <div class="task-card" onclick="toggleTask($item.id)">
+        <div class="task-head">
+          <text class="task-title">{{ $item.title }}</text>
+          <text class="task-pct">{{ $item.progress }}%</text>
+        </div>
+        <div class="task-meta">
+          <text class="agent-name">{{ $item.agent }}</text>
+          <text class="task-status">{{ $item.status }}</text>
+        </div>
+        <progress class="progress-bar" type="horizontal" percent="{{ $item.progress }}"></progress>
+      </div>
+    </list-item>
+  </list>
+</div>

@@ -1,0 +1,99 @@
+.container {
+  width: 408px;
+  height: 480px;
+  background-color: #000000;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.top-bar {
+  width: 376px;
+  height: 48px;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.back-btn {
+  width: 48px;
+  font-size: 36px;
+  color: #9ca3af;
+}
+
+.page-title {
+  font-size: 26px;
+  color: #ffffff;
+}
+
+.task-list {
+  width: 376px;
+  height: 396px;
+}
+
+.task-item {
+  width: 376px;
+  height: 126px;
+  margin-bottom: 12px;
+}
+
+.task-card {
+  width: 376px;
+  height: 116px;
+  background-color: #141824;
+  border-radius: 22px;
+  border-width: 1px;
+  border-color: #26314a;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+.task-head {
+  width: 340px;
+  height: 34px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-title {
+  width: 268px;
+  font-size: 22px;
+  color: #ffffff;
+  text-overflow: ellipsis;
+}
+
+.task-pct {
+  font-size: 20px;
+  color: #60a5fa;
+}
+
+.task-meta {
+  width: 340px;
+  height: 28px;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.agent-name {
+  font-size: 18px;
+  color: #9ca3af;
+}
+
+.task-status {
+  font-size: 18px;
+  color: #34d399;
+}
+
+.progress-bar {
+  width: 340px;
+  height: 8px;
+  color: #3b82f6;
+  background-color: #1f2937;
+}

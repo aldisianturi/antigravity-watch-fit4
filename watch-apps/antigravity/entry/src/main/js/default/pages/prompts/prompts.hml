@@ -1,0 +1,17 @@
+<div class="container" onswipe="handleSwipe">
+  <div class="top-bar">
+    <text class="back-btn" onclick="goBack">‹</text>
+    <text class="page-title">Quick Prompts</text>
+  </div>
+
+  <text class="toast-text" if="{{ lastSent !== '' }}">Terkirim: {{ lastSent }}</text>
+
+  <list class="prompt-list">
+    <list-item class="prompt-item" for="{{ presets }}">
+      <div class="prompt-btn" onclick="sendPreset($item)">
+        <text class="prompt-label">{{ $item.label }}</text>
+        <text class="prompt-cmd">{{ $item.prompt }}</text>
+      </div>
+    </list-item>
+  </list>
+</div>

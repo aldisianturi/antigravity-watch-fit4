@@ -1,0 +1,25 @@
+<div class="container" onswipe="handleSwipe">
+  <div class="top-bar">
+    <text class="back-btn" onclick="goBack">‹</text>
+    <text class="page-title">Wear Bridge</text>
+  </div>
+
+  <div class="info-card">
+    <text class="info-label">Status Koneksi</text>
+    <text class="info-val">{{ statusText }}</text>
+  </div>
+
+  <div class="info-card">
+    <text class="info-label">Peer Companion</text>
+    <text class="info-sub">com.antigravity.companion</text>
+  </div>
+
+  <div class="btn-row">
+    <div class="action-btn btn-primary" onclick="testPing">
+      <text class="btn-text">Test Ping</text>
+    </div>
+    <div class="action-btn btn-secondary" onclick="toggleHaptic">
+      <text class="btn-text">Getar: {{ hapticEnabled ? 'ON' : 'OFF' }}</text>
+    </div>
+  </div>
+</div>

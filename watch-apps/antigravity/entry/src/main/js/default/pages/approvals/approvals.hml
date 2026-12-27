@@ -1,0 +1,28 @@
+<div class="container" onswipe="handleSwipe">
+  <div class="top-bar">
+    <text class="back-btn" onclick="goBack">‹</text>
+    <text class="page-title">Approvals ({{ approvals.length }})</text>
+  </div>
+
+  <div class="empty-box" if="{{ approvals.length === 0 }}">
+    <text class="empty-icon">✓</text>
+    <text class="empty-text">Semua aman!</text>
+    <text class="empty-sub">Tidak ada permintaan izin.</text>
+  </div>
+
+  <div class="card" if="{{ approvals.length > 0 }}">
+    <div class="meta-row">
+      <text class="tool-badge">{{ current.tool }}</text>
+      <text class="time-label">{{ current.timestamp }}</text>
+    </div>
+    <text class="cmd-text">{{ current.command }}</text>
+    <div class="action-row">
+      <div class="btn btn-deny" onclick="decide('deny')">
+        <text class="btn-text">Tolak</text>
+      </div>
+      <div class="btn btn-approve" onclick="decide('approve')">
+        <text class="btn-text">Setujui</text>
+      </div>
+    </div>
+  </div>
+</div>
