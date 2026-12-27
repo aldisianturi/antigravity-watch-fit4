@@ -50,16 +50,49 @@ if [ -z "$SDK" ]; then
 fi
 echo "[✓] Menggunakan OpenHarmony SDK: $SDK"
 
-command -v java >/dev/null 2>&1 || { echo "[!] Java belum terpasang."; exit 1; }
+# Auto-detect Java (prefer working system java, fallback to DevEco Studio's bundled JBR)
+if ! java -version >/dev/null 2>&1; then
+  for jbr_bin in \
+    "/Applications/DevEco-Studio.app/Contents/jbr/Contents/Home/bin" \
+    "/opt/homebrew/opt/openjdk@17/bin" \
+    "/usr/local/opt/openjdk@17/bin"
+  do
+    if [ -x "$jbr_bin/java" ]; then
+      export PATH="$jbr_bin:$PATH"
+      break
+    fi
+  done
+fi
+
+if ! java -version >/dev/null 2>&1; then
+  echo "[!] Java belum terpasang. Install cepat dengan: brew install openjdk@17"
+  exit 1
+fi
+echo "[✓] Menggunakan Java: $(command -v java)"
+
+# Auto-detect Node (fallback to DevEco Studio's bundled node if NODE16 unset)
+if [ -z "${NODE16:-}" ] && [ -x "/Applications/DevEco-Studio.app/Contents/tools/node/bin/node" ]; then
+  export NODE16="/Applications/DevEco-Studio.app/Contents/tools/node/bin/node"
+fi
+
 command -v python3 >/dev/null 2>&1 || { echo "[!] Python 3 belum terpasang."; exit 1; }
 
 # 2. Configure bundleName
 CURRENT_BUNDLE=$(python3 -c "import json; print(json.load(open('$CFG'))['app']['bundleName'])")
+if [[ "$CURRENT_BUNDLE" != *.* ]]; then
+  CURRENT_BUNDLE="com.aldilaputra.antigravity"
+fi
 echo ""
-read -rp "Masukkan Package/Bundle Name dari AppGallery Connect [$CURRENT_BUNDLE]: " INPUT_BUNDLE
+read -rp "Masukkan Package/Bundle Name dari AppGallery Connect (format com.nama.app) [$CURRENT_BUNDLE]: " INPUT_BUNDLE
 BUNDLE="${INPUT_BUNDLE:-$CURRENT_BUNDLE}"
 
-if [ "$BUNDLE" != "$CURRENT_BUNDLE" ]; then
+while [[ "$BUNDLE" != *.* ]]; do
+  echo "[!] Package Name harus memakai format domain terbalik dengan titik, contoh: com.aldilaputra.antigravity"
+  read -rp "Masukkan Package/Bundle Name [$CURRENT_BUNDLE]: " INPUT_BUNDLE
+  BUNDLE="${INPUT_BUNDLE:-$CURRENT_BUNDLE}"
+done
+
+if [ "$BUNDLE" != "$(python3 -c "import json; print(json.load(open('$CFG'))['app']['bundleName'])")" ]; then
   python3 - "$CFG" "$BUNDLE" <<'EOF'
 import json, sys
 path, bundle = sys.argv[1], sys.argv[2]
@@ -75,7 +108,7 @@ mkdir -p "$SIGN_DIR/profiles"
 if [ ! -f "$SIGN_DIR/mykey.p12" ]; then
   echo ""
   echo "[*] Membuat kunci signing baru (mykey.p12 + mykey.csr)..."
-  read -rsp "Buat password keystore (minimal 6 karakter): " KEY_PWD
+  read -rsp "Buat password keystore (minimal 6 karakter, ketik lalu Enter — huruf tidak tampil): " KEY_PWD
   echo ""
   echo -n "$KEY_PWD" > "$SIGN_DIR/password.txt"
   chmod 600 "$SIGN_DIR/password.txt"
