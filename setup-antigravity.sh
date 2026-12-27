@@ -6,20 +6,49 @@ REPO="$(cd "$(dirname "$0")" && pwd)"
 APP_DIR="$REPO/watch-apps/antigravity"
 CFG="$APP_DIR/entry/src/main/config.json"
 SIGN_DIR="$REPO/signing"
-SDK="${OHOS_SDK:-$HOME/Library/Huawei/Sdk/openharmony/9}"
+
+# Auto-detect OpenHarmony SDK (API 9, 10, 11, ...) containing ace-loader + haptobin_tool
+detect_sdk() {
+  if [ -n "${OHOS_SDK:-}" ] && [ -d "$OHOS_SDK/js/build-tools/ace-loader" ]; then
+    echo "$OHOS_SDK"
+    return 0
+  fi
+  local candidate
+  for candidate in \
+    "$HOME/Library/Huawei/Sdk/openharmony/9" \
+    "$HOME/Library/Huawei/Sdk/openharmony/10" \
+    "$HOME/Library/Huawei/Sdk/openharmony/11" \
+    "$HOME/Library/OpenHarmony/Sdk/9" \
+    "$HOME/Library/OpenHarmony/Sdk/10" \
+    "$HOME/Library/OpenHarmony/Sdk/11" \
+    "$HOME/Library/Huawei/Sdk/openharmony/"* \
+    "$HOME/Library/OpenHarmony/Sdk/"* \
+    "/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony"
+  do
+    if [ -d "$candidate/js/build-tools/ace-loader" ] && [ -f "$candidate/js/build-tools/binary-tools/haptobin_tool.jar" ]; then
+      echo "$candidate"
+      return 0
+    fi
+  done
+  return 1
+}
+
+SDK="$(detect_sdk || true)"
 
 echo "============================================================"
 echo "  Antigravity Watch Fit 4 — Automated .bin Builder"
 echo "============================================================"
 
 # 1. Check prerequisites
-if [ ! -d "$SDK/js/build-tools/ace-loader" ]; then
+if [ -z "$SDK" ]; then
   echo ""
-  echo "[!] OpenHarmony SDK API 9 belum ditemukan di: $SDK"
-  echo "    Install lewat DevEco Studio -> Settings -> OpenHarmony SDK -> API 9"
-  echo "    Atau jalankan ulang dengan: OHOS_SDK=/path/to/openharmony/9 ./setup-antigravity.sh"
+  echo "[!] OpenHarmony SDK (API 9 atau API 10) dengan ace-loader + haptobin_tool belum ditemukan."
+  echo "    Di DevEco Studio -> Settings -> OpenHarmony SDK:"
+  echo "    Pilih API 10 (atau API 9), centang 'js' dan 'toolchains', lalu klik Apply."
+  echo "    Atau jalankan ulang dengan: OHOS_SDK=/path/ke/sdk/10 ./setup-antigravity.sh"
   exit 1
 fi
+echo "[✓] Menggunakan OpenHarmony SDK: $SDK"
 
 command -v java >/dev/null 2>&1 || { echo "[!] Java belum terpasang."; exit 1; }
 command -v python3 >/dev/null 2>&1 || { echo "[!] Python 3 belum terpasang."; exit 1; }
@@ -84,7 +113,7 @@ fi
 # 5. Build & Sign into WatchApps/Antigravity.bin
 echo ""
 echo "[*] Mem-build dan menandatangani Antigravity.bin..."
-"$REPO/tools/build-watch-app.sh" "$APP_DIR"
+OHOS_SDK="$SDK" "$REPO/tools/build-watch-app.sh" "$APP_DIR"
 
 echo ""
 echo "[✓] BERHASIL! File siap install ada di:"
